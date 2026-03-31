@@ -391,11 +391,11 @@ public class ModConfig
     {
 
         checkForDeviceColorSettingsOfIExists(index);
-        BoolField enabledField = new BoolField(rootPanel, "Enabled for this device", "deviceEnabledField" + index, false);
+        BoolField enabledField = new BoolField(rootPanel, "Enabled for this device", "deviceEnabledField", false);
         enabledField.onValueChange += (BoolField.BoolValueChangeEvent e) => {checkForDeviceColorSettingsOfIExists(index); Plugin.deviceColorSettings[index].enabled = e.value;};
         Plugin.deviceColorSettings[index].enabled = enabledField.value;
 
-        EnumField<styleRankColoringSchemeEnum> deviceColorField = new EnumField<styleRankColoringSchemeEnum>(rootPanel, "Device Color Scheme", "deviceColorSchemeField" + index, styleRankColoringSchemeEnum.None);
+        EnumField<styleRankColoringSchemeEnum> deviceColorField = new EnumField<styleRankColoringSchemeEnum>(rootPanel, "Device Color Scheme", "deviceColorSchemeField", styleRankColoringSchemeEnum.None);
         deviceColorField.onValueChange += (EnumField<styleRankColoringSchemeEnum>.EnumValueChangeEvent e) => {checkForDeviceColorSettingsOfIExists(index); Plugin.deviceColorSettings[index].scheme = e.value;};
         Plugin.deviceColorSettings[index].scheme = deviceColorField.value;
     }
